@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wohnraumlüftung nach Fenstertausch · AK Energy Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17221F; --petrol:#0E4F4A; --petrol-deep:#0A3A36;
+    --clay:#BC623A; --paper:#FCFBF8; --mist:#E9F1EE; --mist-line:#CDDAD5;
+    --line:#D9DEDB; --muted:#5B6764;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);background:#E7E9E6;
+    line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;
+    display:flex;justify-content:center;align-items:flex-start;padding:28px 22px;}
+  .wrap{width:760px;max-width:100%;background:var(--paper);
+    box-shadow:0 8px 40px rgba(10,40,38,.16);padding:34px 36px 30px;}
+
+  .brand{display:flex;justify-content:space-between;align-items:flex-end;
+    padding-bottom:11px;border-bottom:2px solid var(--petrol);}
+  .brand .mark{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:.14em;
+    font-size:15px;color:var(--petrol);text-transform:uppercase;}
+  .brand .mark span{display:block;font-weight:500;letter-spacing:.10em;font-size:9.5px;color:var(--muted);margin-top:3px;}
+  .brand .tag{font-family:'Archivo',sans-serif;font-size:9.5px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--clay);font-weight:700;text-align:right;}
+
+  .hero{margin-top:24px;}
+  .eyebrow{font-family:'Archivo',sans-serif;font-size:10px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--petrol);font-weight:700;margin-bottom:9px;}
+  h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;line-height:1.14;
+    letter-spacing:-.01em;max-width:20ch;}
+  .lead{margin-top:11px;font-size:12px;color:var(--muted);max-width:64ch;line-height:1.55;}
+
+  .cards{margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .card{border:1px solid var(--line);border-radius:5px;background:#fff;
+    padding:20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;
+    transition:.14s;border-top:4px solid var(--petrol);}
+  .card:hover{box-shadow:0 6px 22px rgba(10,40,38,.12);transform:translateY(-2px);}
+  .card.b{border-top-color:var(--clay);}
+  .card .k{font-family:'Archivo',sans-serif;font-size:9px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);font-weight:700;}
+  .card h2{font-family:'Archivo',sans-serif;font-weight:800;font-size:17px;margin-top:6px;line-height:1.12;}
+  .card p{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.5;flex:1;}
+  .card .go{margin-top:14px;font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;
+    color:var(--petrol);letter-spacing:.02em;}
+  .card.b .go{color:var(--clay);}
+
+  .footer{margin-top:26px;padding-top:12px;border-top:2px solid var(--petrol);
+    display:flex;justify-content:space-between;gap:18px;align-items:flex-end;flex-wrap:wrap;}
+  .footer .contact{font-size:9.5px;color:var(--ink);line-height:1.5;}
+  .footer .contact b{font-family:'Archivo',sans-serif;font-weight:700;color:var(--petrol-deep);letter-spacing:.02em;}
+  .footer .contact a{color:var(--petrol);text-decoration:none;}
+  .footer .meta{font-size:8.5px;color:var(--muted);text-align:right;line-height:1.5;}
+
+  @media (max-width:640px){
+    .wrap{padding:24px;}
+    .cards{grid-template-columns:1fr;}
+    h1{font-size:22px;}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+
+    <div class="brand">
+      <div class="mark">AK Energy Consulting<span>Unabhängige Gebäudeenergieberatung · Gütersloh / OWL</span></div>
+      <div class="tag">Wohnraumlüftung · DIN 1946-6</div>
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow">Fenstertausch &amp; Lüftungskonzept</div>
+      <h1>Lüftung nach dem Fenstertausch, kurz erklärt</h1>
+      <p class="lead">Zwei Unterlagen rund um die DIN 1946-6 (Ausgabe Dezember 2019): eine verständliche Information für Eigentümer und ein internes Werkzeug für die Vorab-Einschätzung bei der Ortsbegehung.</p>
+    </div>
+
+    <div class="cards">
+      <a class="card" href="./infoblatt.html">
+        <div class="k">Für Eigentümer</div>
+        <h2>Warum ein Lüftungskonzept nötig wird</h2>
+        <p>Einseitiges Informationsblatt: das Grundproblem, wann ein Konzept Pflicht ist und was es bedeutet.</p>
+        <div class="go">Öffnen →</div>
+      </a>
+      <a class="card b" href="./checkliste.html">
+        <div class="k">Arbeitsmittel</div>
+        <h2>Vorab-Check: Anlage ja oder nein?</h2>
+        <p>Interaktive Checkliste mit Ampel für die Ortsbegehung. Ankreuzen, die Einschätzung rechnet live mit.</p>
+        <div class="go">Öffnen →</div>
+      </a>
+    </div>
+
+    <div class="footer">
+      <div class="contact">
+        <b>AK Energy Consulting · Andreas Kämpf</b><br>
+        Amrumweg 12 · 33334 Gütersloh · <a href="mailto:info@ak-energyconsulting.de">info@ak-energyconsulting.de</a><br>
+        Gelistet in der Energieeffizienz-Expertenliste (dena)
+      </div>
+      <div class="meta">
+        Grundlage: DIN 1946-6:2019-12<br>
+        Stand: Juni 2026
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

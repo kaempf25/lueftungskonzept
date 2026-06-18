@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lüftungskonzept nach dem Fenstertausch – AK Energy Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17221F;
+    --petrol:#0E4F4A;
+    --petrol-deep:#0A3A36;
+    --clay:#BC623A;
+    --clay-soft:#F3E3DA;
+    --paper:#FCFBF8;
+    --mist:#E9F1EE;
+    --mist-line:#CDDAD5;
+    --line:#D9DEDB;
+    --muted:#5B6764;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:#E7E9E6;}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    padding:24px;
+    display:flex;
+    justify-content:center;
+  }
+  .sheet{
+    width:210mm;
+    min-height:297mm;
+    background:var(--paper);
+    padding:16mm 16mm 12mm;
+    box-shadow:0 8px 40px rgba(10,40,38,.16);
+    display:flex;
+    flex-direction:column;
+  }
+
+  /* Brand bar */
+  .brand{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    padding-bottom:9px;
+    border-bottom:2px solid var(--petrol);
+  }
+  .brand .mark{
+    font-family:'Archivo',sans-serif;
+    font-weight:800;
+    letter-spacing:.14em;
+    font-size:15px;
+    color:var(--petrol);
+    text-transform:uppercase;
+  }
+  .brand .mark span{display:block;font-weight:500;letter-spacing:.10em;font-size:9.5px;color:var(--muted);margin-top:3px;}
+  .brand .tag{
+    font-family:'Archivo',sans-serif;
+    font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--clay);font-weight:700;text-align:right;
+  }
+
+  /* Hero */
+  .hero{margin-top:20px;}
+  .eyebrow{
+    font-family:'Archivo',sans-serif;
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--petrol);font-weight:700;margin-bottom:9px;
+  }
+  h1{
+    font-family:'Archivo',sans-serif;
+    font-weight:800;
+    font-size:27px;
+    line-height:1.12;
+    letter-spacing:-.01em;
+    color:var(--ink);
+    max-width:17ch;
+  }
+  h1 .accent{color:var(--clay);}
+  .lead{
+    margin-top:11px;
+    font-size:11.5px;
+    color:var(--muted);
+    max-width:64ch;
+    line-height:1.55;
+  }
+
+  /* Mechanism */
+  .why{
+    margin-top:18px;
+    background:var(--mist);
+    border:1px solid var(--mist-line);
+    border-left:4px solid var(--petrol);
+    border-radius:3px;
+    padding:13px 16px;
+  }
+  .why h2, .block h2{
+    font-family:'Archivo',sans-serif;
+    font-size:12px;font-weight:700;letter-spacing:.02em;
+    color:var(--petrol-deep);margin-bottom:6px;
+  }
+  .why p{font-size:11px;line-height:1.55;}
+  .why p + p{margin-top:6px;}
+  .why b{font-weight:600;color:var(--ink);}
+  .figure{
+    color:var(--clay);font-family:'Archivo',sans-serif;font-weight:800;
+  }
+
+  /* Two-column body */
+  .cols{
+    margin-top:16px;
+    display:grid;
+    grid-template-columns:1.04fr 1fr;
+    gap:18px;
+  }
+  .block h2{margin-bottom:8px;}
+  .block p{font-size:11px;line-height:1.55;color:var(--ink);}
+  .block p + p{margin-top:7px;}
+
+  /* Pflicht list */
+  .pflicht{
+    border:1px solid var(--line);
+    border-radius:3px;
+    padding:13px 15px;
+    background:#fff;
+  }
+  .pflicht .src{
+    font-size:9.5px;color:var(--muted);margin-bottom:9px;line-height:1.45;
+  }
+  .cond{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);}
+  .cond:first-of-type{border-top:none;}
+  .cond .frac{
+    flex:0 0 auto;
+    font-family:'Archivo',sans-serif;font-weight:800;font-size:15px;
+    color:var(--clay);line-height:1;min-width:30px;
+  }
+  .cond .frac.all{color:var(--petrol);font-size:12px;letter-spacing:.04em;padding-top:1px;}
+  .cond .txt{font-size:10.5px;line-height:1.42;}
+  .cond .txt b{font-weight:600;}
+  .pflicht .foot{
+    margin-top:10px;padding-top:9px;border-top:1px solid var(--line);
+    font-size:9.5px;color:var(--muted);line-height:1.45;
+  }
+
+  /* Scale */
+  .scale-wrap{margin-top:16px;}
+  .scale-wrap h2{
+    font-family:'Archivo',sans-serif;font-size:12px;font-weight:700;
+    color:var(--petrol-deep);margin-bottom:9px;
+  }
+  .scale{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:6px;
+  }
+  .step{
+    border-radius:3px;padding:9px 10px 10px;color:#fff;
+    position:relative;overflow:hidden;
+  }
+  .step .lvl{font-family:'Archivo',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:.06em;opacity:.85;}
+  .step .name{font-family:'Archivo',sans-serif;font-size:12.5px;font-weight:700;margin-top:3px;line-height:1.08;}
+  .step .sub{font-size:9px;margin-top:5px;line-height:1.35;opacity:.92;}
+  .s1{background:var(--petrol-deep);}
+  .s2{background:var(--petrol);}
+  .s3{background:#3E7E6F;}
+  .s4{background:var(--clay);}
+  .scale-note{
+    margin-top:9px;font-size:10px;color:var(--ink);line-height:1.5;
+    border-left:3px solid var(--clay);padding-left:10px;
+  }
+  .scale-note b{font-weight:600;}
+
+  /* Footer */
+  .footer{
+    margin-top:auto;padding-top:11px;border-top:2px solid var(--petrol);
+    display:flex;justify-content:space-between;gap:18px;align-items:flex-end;
+  }
+  .footer .contact{font-size:9.5px;color:var(--ink);line-height:1.5;}
+  .footer .contact b{font-family:'Archivo',sans-serif;font-weight:700;color:var(--petrol-deep);letter-spacing:.02em;}
+  .footer .contact a{color:var(--petrol);text-decoration:none;}
+  .footer .meta{font-size:8.5px;color:var(--muted);text-align:right;line-height:1.5;max-width:42%;}
+
+  @media print{
+    html,body{background:#fff;}
+    body{padding:0;}
+    .sheet{box-shadow:none;width:100%;min-height:auto;padding:0;}
+    @page{size:A4;margin:14mm;}
+  }
+  @media (max-width:680px){
+    .sheet{width:100%;padding:24px;}
+    .cols{grid-template-columns:1fr;}
+    .scale{grid-template-columns:1fr 1fr;}
+    h1{font-size:23px;}
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+
+    <div class="brand">
+      <div class="mark">AK Energy Consulting<span>Unabhängige Gebäudeenergieberatung · Gütersloh / OWL</span></div>
+      <div class="tag">Kunden-Information · Wohnraumlüftung</div>
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow">DIN 1946-6 · Ausgabe Dezember 2019</div>
+      <h1>Warum nach dem Fenstertausch ein <span class="accent">Lüftungskonzept</span> nötig wird</h1>
+      <p class="lead">Neue Fenster senken Ihre Heizkosten. Gleichzeitig verändern sie, wie Ihr Haus mit Feuchtigkeit umgeht. Dieses Blatt erklärt in drei Minuten, warum daraus eine Pflicht entsteht und was das konkret für Sie bedeutet.</p>
+    </div>
+
+    <div class="why">
+      <h2>Das Grundproblem in zwei Sätzen</h2>
+      <p>Alte Fenster waren undicht. Über die Fugen strömte ständig etwas Außenluft nach, Feuchtigkeit konnte entweichen. Neue Fenster sind nahezu luftdicht, damit fällt diese unsichtbare Dauerlüftung weg.</p>
+      <p>Feuchtigkeit entsteht im Alltag trotzdem: durch Kochen, Duschen, Wäsche und Atmen. Ein Vier-Personen-Haushalt gibt täglich <span class="figure">6 bis 12 Liter</span> Wasser an die Raumluft ab. Bleibt sie im Haus, steigt das Risiko für <b>Schimmel und Feuchteschäden</b>, oft schon wenige Wochen nach dem Einbau.</p>
+    </div>
+
+    <div class="cols">
+      <div class="block pflicht">
+        <h2>Wann ein Lüftungskonzept Pflicht ist</h2>
+        <div class="src">Grundlage ist die DIN 1946-6 (Ausgabe Dezember 2019). Ein Konzept ist erforderlich, sobald einer dieser Fälle zutrifft:</div>
+        <div class="cond">
+          <div class="frac">⅓</div>
+          <div class="txt"><b>Mehr als ein Drittel der Fenster</b> wird ausgetauscht.</div>
+        </div>
+        <div class="cond">
+          <div class="frac">⅓</div>
+          <div class="txt">Beim Einfamilienhaus: <b>mehr als ein Drittel der Dachfläche</b> wird neu abgedichtet oder gedämmt.</div>
+        </div>
+        <div class="cond">
+          <div class="frac all">Neu</div>
+          <div class="txt">Bei jedem <b>Neubau</b> gilt die Pflicht grundsätzlich.</div>
+        </div>
+        <div class="foot">Bei Mehrfamilienhäusern wird jede Wohnung einzeln betrachtet. Verantwortlich für die Erstellung ist der Eigentümer.</div>
+      </div>
+
+      <div class="block">
+        <h2>Was ein Lüftungskonzept ist und was nicht</h2>
+        <p>Ein Lüftungskonzept ist zunächst eine <b>Berechnung, keine Baumaßnahme</b>. Geprüft wird, ob die verbleibende Undichtheit des Gebäudes ausreicht, um den Feuchteschutz dauerhaft sicherzustellen.</p>
+        <p>Reicht sie aus, ist keine zusätzliche Technik nötig. Reicht sie nicht, wird die einfachste passende Lösung gewählt, von Fensterfalzlüftern über einzelne Abluftventilatoren bis zur Lüftungsanlage mit Wärmerückgewinnung. Eine Wärmerückgewinnung ist <b>nicht vorgeschrieben</b>.</p>
+      </div>
+    </div>
+
+    <div class="scale-wrap">
+      <h2>Die vier Lüftungsstufen</h2>
+      <div class="scale">
+        <div class="step s1">
+          <div class="lvl">STUFE 1</div>
+          <div class="name">Feuchteschutz</div>
+          <div class="sub">dauerhaft, ohne Ihr Zutun</div>
+        </div>
+        <div class="step s2">
+          <div class="lvl">STUFE 2</div>
+          <div class="name">Reduzierte Lüftung</div>
+          <div class="sub">bei kurzer Abwesenheit</div>
+        </div>
+        <div class="step s3">
+          <div class="lvl">STUFE 3</div>
+          <div class="name">Nennlüftung</div>
+          <div class="sub">im normalen Betrieb</div>
+        </div>
+        <div class="step s4">
+          <div class="lvl">STUFE 4</div>
+          <div class="name">Intensivlüftung</div>
+          <div class="sub">kurzzeitig, z. B. beim Kochen</div>
+        </div>
+      </div>
+      <p class="scale-note">Entscheidend ist Stufe 1: Der <b>Schimmelschutz muss funktionieren, ohne dass jemand regelmäßig Fenster öffnet</b>. Wäschetrocknen ist dabei nicht eingerechnet, dafür ist zusätzlich zu lüften.</p>
+    </div>
+
+    <div class="footer">
+      <div class="contact">
+        <b>AK Energy Consulting · Andreas Kämpf</b><br>
+        Amrumweg 12 · 33334 Gütersloh<br>
+        <a href="mailto:info@ak-energyconsulting.de">info@ak-energyconsulting.de</a> · <a href="https://ak-energyconsulting.de">ak-energyconsulting.de</a><br>
+        Gelistet in der Energieeffizienz-Expertenliste (dena)
+      </div>
+      <div class="meta">
+        Grundlage: DIN 1946-6:2019-12<br>
+        Stand: Juni 2026<br>
+        Dieses Informationsblatt ersetzt keine individuelle Beratung im Einzelfall.
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

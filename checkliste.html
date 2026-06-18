@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vorab-Check Lüftungsanlage · DIN 1946-6 · AK Energy Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#17221F; --petrol:#0E4F4A; --petrol-deep:#0A3A36;
+    --clay:#BC623A; --paper:#FCFBF8; --mist:#E9F1EE; --mist-line:#CDDAD5;
+    --line:#D9DEDB; --muted:#5B6764;
+    --red:#C2492F; --red-bg:#F6E2DC;
+    --amber:#C98A2B; --amber-bg:#F6ECD7;
+    --green:#3E7E55; --green-bg:#E1EFE3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:#E7E9E6;}
+  body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);line-height:1.5;
+    -webkit-font-smoothing:antialiased;padding:22px;display:flex;justify-content:center;}
+  .sheet{width:210mm;max-width:100%;background:var(--paper);
+    box-shadow:0 8px 40px rgba(10,40,38,.16);padding:15mm 15mm 12mm;}
+
+  .brand{display:flex;justify-content:space-between;align-items:flex-end;
+    padding-bottom:9px;border-bottom:2px solid var(--petrol);}
+  .brand .mark{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:.14em;
+    font-size:14px;color:var(--petrol);text-transform:uppercase;}
+  .brand .mark span{display:block;font-weight:500;letter-spacing:.10em;font-size:9px;color:var(--muted);margin-top:3px;}
+  .brand .tag{font-family:'Archivo',sans-serif;font-size:9px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--clay);font-weight:700;text-align:right;}
+
+  .head{margin-top:16px;}
+  .eyebrow{font-family:'Archivo',sans-serif;font-size:9.5px;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--petrol);font-weight:700;margin-bottom:7px;}
+  h1{font-family:'Archivo',sans-serif;font-weight:800;font-size:22px;line-height:1.14;
+    letter-spacing:-.01em;}
+  .sub{margin-top:8px;font-size:10.5px;color:var(--muted);max-width:74ch;line-height:1.5;}
+
+  .meta-row{display:flex;gap:14px;margin-top:12px;flex-wrap:wrap;}
+  .meta-row label{font-size:9px;color:var(--muted);font-family:'Archivo',sans-serif;
+    letter-spacing:.04em;text-transform:uppercase;display:flex;flex-direction:column;gap:3px;flex:1;min-width:130px;}
+  .meta-row input{border:none;border-bottom:1px solid var(--mist-line);background:transparent;
+    font-family:'Inter',sans-serif;font-size:11px;color:var(--ink);padding:3px 0;}
+  .meta-row input:focus{outline:none;border-bottom-color:var(--petrol);}
+
+  .layout{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px;}
+
+  .group{border:1px solid var(--line);border-radius:4px;background:#fff;overflow:hidden;}
+  .group > .gh{background:var(--mist);border-bottom:1px solid var(--mist-line);
+    padding:8px 13px;font-family:'Archivo',sans-serif;font-weight:700;font-size:11px;
+    color:var(--petrol-deep);display:flex;justify-content:space-between;align-items:center;}
+  .group > .gh .hint{font-family:'Inter',sans-serif;font-weight:400;font-size:8.5px;
+    color:var(--muted);letter-spacing:0;text-transform:none;}
+  .items{padding:3px 13px;}
+  .item{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line);cursor:pointer;}
+  .item:first-child{border-top:none;}
+  .item input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:16px;height:16px;
+    border:1.6px solid var(--mist-line);border-radius:3px;margin-top:1px;background:#fff;
+    cursor:pointer;position:relative;transition:.12s;}
+  .item input:checked{background:var(--petrol);border-color:var(--petrol);}
+  .item input:checked::after{content:"";position:absolute;left:4.5px;top:1px;width:4px;height:8px;
+    border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);}
+  .item.neg input:checked{background:var(--green);border-color:var(--green);}
+  .item input:focus-visible{outline:2px solid var(--clay);outline-offset:2px;}
+  .item .lab{font-size:10.5px;line-height:1.4;flex:1;}
+  .item .lab b{font-weight:600;}
+  .item .pts{flex:0 0 auto;font-family:'Archivo',sans-serif;font-weight:700;font-size:9.5px;
+    color:var(--clay);min-width:30px;text-align:right;padding-top:1px;}
+  .item.neg .pts{color:var(--green);}
+
+  /* Result panel */
+  .result{margin-top:16px;border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+  .result .rtop{display:flex;align-items:stretch;}
+  .lights{flex:0 0 auto;display:flex;flex-direction:column;gap:6px;padding:13px;
+    background:var(--ink);justify-content:center;}
+  .lamp{width:18px;height:18px;border-radius:50%;background:#33403c;opacity:.32;transition:.15s;}
+  .lamp.r.on{background:var(--red);opacity:1;box-shadow:0 0 0 3px rgba(194,73,47,.28);}
+  .lamp.a.on{background:var(--amber);opacity:1;box-shadow:0 0 0 3px rgba(201,138,43,.28);}
+  .lamp.g.on{background:var(--green);opacity:1;box-shadow:0 0 0 3px rgba(62,126,85,.28);}
+  .verdict{flex:1;padding:13px 16px;display:flex;flex-direction:column;justify-content:center;}
+  .verdict .vlabel{font-family:'Archivo',sans-serif;font-size:9px;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--muted);font-weight:700;}
+  .verdict .vmain{font-family:'Archivo',sans-serif;font-weight:800;font-size:18px;margin-top:3px;line-height:1.1;}
+  .verdict .vmain.r{color:var(--red);} .verdict .vmain.a{color:var(--amber);} .verdict .vmain.g{color:var(--green);}
+  .verdict .vtext{font-size:10px;color:var(--ink);margin-top:6px;line-height:1.5;}
+  .verdict .score{font-size:9px;color:var(--muted);margin-top:7px;font-family:'Archivo',sans-serif;letter-spacing:.03em;}
+  .drivers{border-top:1px solid var(--line);padding:9px 16px;background:#fff;font-size:9.5px;color:var(--muted);line-height:1.5;}
+  .drivers b{color:var(--petrol-deep);font-weight:600;}
+  .drivers ul{margin:4px 0 0 0;padding-left:15px;}
+  .drivers li{margin:1px 0;}
+
+  .actions{margin-top:12px;display:flex;gap:8px;}
+  .btn{font-family:'Archivo',sans-serif;font-weight:600;font-size:10px;letter-spacing:.04em;
+    padding:8px 14px;border-radius:3px;border:1px solid var(--petrol);background:#fff;
+    color:var(--petrol);cursor:pointer;}
+  .btn.primary{background:var(--petrol);color:#fff;}
+  .btn:hover{filter:brightness(.96);}
+
+  .footer{margin-top:14px;padding-top:10px;border-top:2px solid var(--petrol);
+    display:flex;justify-content:space-between;gap:16px;align-items:flex-end;}
+  .footer .contact{font-size:9px;color:var(--ink);line-height:1.5;}
+  .footer .contact b{font-family:'Archivo',sans-serif;font-weight:700;color:var(--petrol-deep);letter-spacing:.02em;}
+  .footer .meta{font-size:8px;color:var(--muted);text-align:right;line-height:1.5;max-width:46%;}
+
+  @media print{
+    html,body{background:#fff;}
+    body{padding:0;}
+    .sheet{box-shadow:none;width:100%;padding:0;}
+    .actions{display:none;}
+    .item input:checked{ -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .lights,.lamp,.verdict .vmain{ -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    @page{size:A4;margin:12mm;}
+  }
+  @media (max-width:680px){
+    .sheet{padding:20px;}
+    h1{font-size:19px;}
+    .result .rtop{flex-direction:row;}
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+
+    <div class="brand">
+      <div class="mark">AK Energy Consulting<span>Unabhängige Gebäudeenergieberatung · Gütersloh / OWL</span></div>
+      <div class="tag">Arbeitsmittel · Ortsbegehung</div>
+    </div>
+
+    <div class="head">
+      <div class="eyebrow">Vorab-Check · DIN 1946-6:2019-12</div>
+      <h1>Endet das Lüftungskonzept in einer Lüftungsanlage?</h1>
+      <p class="sub">Schnelle Vorab-Einschätzung vor der Rechnung. Haken Sie an, was zutrifft, die Ampel rechnet mit. Sie schätzt die Systemwahl, nicht die Pflicht zum Konzept selbst. Maßgeblich bleibt die Berechnung nach DIN 1946-6.</p>
+    </div>
+
+    <div class="meta-row">
+      <label>Objekt / Adresse <input type="text" placeholder="…"></label>
+      <label>Datum <input type="text" placeholder="…"></label>
+      <label>Bearbeiter <input type="text" placeholder="A. Kämpf"></label>
+    </div>
+
+    <div class="layout">
+
+      <div class="group">
+        <div class="gh">A · Dichtheit &amp; Infiltration <span class="hint">treibt: Maßnahme überhaupt nötig?</span></div>
+        <div class="items">
+          <label class="item"><input type="checkbox" data-p="22" data-tight="1"><span class="lab"><b>Neubau</b> (keine Sanierung) — Hülle wird ohnehin luftdicht ausgeführt</span><span class="pts">+22</span></label>
+          <label class="item"><input type="checkbox" data-p="25" data-tight="1"><span class="lab"><b>Vollsanierung mit luftdichter Ebene</b> oder Blower-Door-Ziel</span><span class="pts">+25</span></label>
+          <label class="item"><input type="checkbox" data-p="12"><span class="lab">Mehr als <b>1/3 der Fenster</b> getauscht, neue Fenster nahezu fugendicht</span><span class="pts">+12</span></label>
+          <label class="item"><input type="checkbox" data-p="10"><span class="lab"><b>Niedriges Gebäude</b>: 1–2 Geschosse oder Bungalow (wenig Auftrieb)</span><span class="pts">+10</span></label>
+          <label class="item"><input type="checkbox" data-p="8"><span class="lab"><b>Windschwache Lage</b>: Binnenland, Jahresmittel unter 3,3 m/s (gilt für OWL meist)</span><span class="pts">+8</span></label>
+          <label class="item"><input type="checkbox" data-p="10"><span class="lab"><b>Kleine Wohnung</b> mit mehreren Ablufträumen (Bad, innenliegende Küche)</span><span class="pts">+10</span></label>
+          <label class="item neg"><input type="checkbox" data-p="-12"><span class="lab"><b>Hohes / exponiertes Gebäude</b> ab 4 Geschossen (viel Infiltration)</span><span class="pts">−12</span></label>
+          <label class="item neg"><input type="checkbox" data-p="-12"><span class="lab">Nur <b>Teilmaßnahme</b>, übrige Hülle bleibt deutlich undicht</span><span class="pts">−12</span></label>
+        </div>
+      </div>
+
+      <div class="group">
+        <div class="gh">B · Systemwahl <span class="hint">treibt: muss es mechanisch sein?</span></div>
+        <div class="items">
+          <label class="item"><input type="checkbox" data-p="25" data-nocross="1"><span class="lab"><b>Keine Querlüftung möglich</b>: einseitig orientiert oder tiefer Grundriss</span><span class="pts">+25</span></label>
+          <label class="item"><input type="checkbox" data-p="30" data-funding="1"><span class="lab"><b>Effizienzhaus-Ziel</b> EH 40 oder EH 55 (KfW) — Bilanz meist nur mit WRG</span><span class="pts">+30</span></label>
+          <label class="item"><input type="checkbox" data-p="18"><span class="lab"><b>Lärmlage</b>: Fenster und ALD sollen geschlossen bleiben (Hauptstraße, Bahn)</span><span class="pts">+18</span></label>
+          <label class="item"><input type="checkbox" data-p="10"><span class="lab">Wunsch nach <b>nutzerunabhängigem Komfort</b>, Pollen- oder Feinstaubfilter</span><span class="pts">+10</span></label>
+          <label class="item"><input type="checkbox" data-p="8"><span class="lab"><b>Hohe Belegung</b> / hoher Nennlüftungsbedarf</span><span class="pts">+8</span></label>
+          <label class="item neg"><input type="checkbox" data-p="-15" data-cross="1"><span class="lab"><b>Querlüftung möglich</b>: Fenster an zwei oder mehr Fassaden</span><span class="pts">−15</span></label>
+          <label class="item neg"><input type="checkbox" data-p="-8"><span class="lab">Kunde akzeptiert <b>sichtbare ALD / Fensterfalzlüfter</b></span><span class="pts">−8</span></label>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="result">
+      <div class="rtop">
+        <div class="lights">
+          <div class="lamp r" id="lr"></div>
+          <div class="lamp a" id="la"></div>
+          <div class="lamp g" id="lg"></div>
+        </div>
+        <div class="verdict">
+          <div class="vlabel">Vorab-Einschätzung</div>
+          <div class="vmain g" id="vmain">Anlage unwahrscheinlich</div>
+          <div class="vtext" id="vtext">Noch nichts angehakt. Feuchteschutz ist häufig schon über Infiltration und Querlüftung gedeckt.</div>
+          <div class="score" id="vscore">Punktstand: 0</div>
+        </div>
+      </div>
+      <div class="drivers" id="drivers" style="display:none;"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" onclick="window.print()">Drucken / als PDF</button>
+      <button class="btn" id="resetBtn">Zurücksetzen</button>
+    </div>
+
+    <div class="footer">
+      <div class="contact">
+        <b>AK Energy Consulting · Andreas Kämpf</b><br>
+        Amrumweg 12 · 33334 Gütersloh · info@ak-energyconsulting.de<br>
+        Gelistet in der Energieeffizienz-Expertenliste (dena)
+      </div>
+      <div class="meta">
+        Grundlage: DIN 1946-6:2019-12 · Stand: Juni 2026<br>
+        Arbeitsmittel zur Vorab-Einschätzung. Ersetzt nicht die Berechnung des Lüftungskonzepts.
+      </div>
+    </div>
+
+  </div>
+
+<script>
+(function(){
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.item input'));
+  var vmain = document.getElementById('vmain');
+  var vtext = document.getElementById('vtext');
+  var vscore = document.getElementById('vscore');
+  var drivers = document.getElementById('drivers');
+  var lr = document.getElementById('lr'), la = document.getElementById('la'), lg = document.getElementById('lg');
+
+  function flag(attr){ return boxes.some(function(b){ return b.checked && b.dataset[attr]==="1"; }); }
+
+  function recompute(){
+    var score = 0, anyChecked = false, drv = [];
+    boxes.forEach(function(b){
+      if(b.checked){
+        anyChecked = true;
+        score += parseInt(b.dataset.p,10);
+        if(parseInt(b.dataset.p,10) >= 18){
+          drv.push(b.parentNode.querySelector('.lab').textContent.replace(/\s+/g,' ').trim());
+        }
+      }
+    });
+
+    var funding = flag('funding');
+    var tightNoCross = flag('tight') && flag('nocross');
+    var forced = funding || tightNoCross;
+
+    var level; // 0 green, 1 amber, 2 red
+    if(forced || score >= 45) level = 2;
+    else if(score >= 18) level = 1;
+    else level = 0;
+
+    lr.classList.toggle('on', level===2);
+    la.classList.toggle('on', level===1);
+    lg.classList.toggle('on', level===0);
+
+    vmain.className = 'vmain ' + (level===2?'r':level===1?'a':'g');
+
+    if(level===2){
+      vmain.textContent = 'Anlage wahrscheinlich';
+      vtext.textContent = 'Eine ventilatorgestützte Lüftungsanlage ist der voraussichtliche Ausgang. Freie Lüftung deckt den Bedarf hier vermutlich nicht oder die Ziele erfordern ohnehin Technik.';
+    } else if(level===1){
+      vmain.textContent = 'Offen';
+      vtext.textContent = 'Eine Maßnahme wird wahrscheinlich nötig, die Systemwahl ist aber offen. Freie Lüftung (ALD, Fensterfalzlüfter, Schacht) kann reichen. Im Konzept rechnerisch klären.';
+    } else {
+      vmain.textContent = 'Anlage unwahrscheinlich';
+      vtext.textContent = anyChecked
+        ? 'Feuchteschutz ist voraussichtlich schon über Infiltration und Querlüftung gedeckt. Konzept dennoch erstellen, wenn die Pflicht greift.'
+        : 'Noch nichts angehakt. Feuchteschutz ist häufig schon über Infiltration und Querlüftung gedeckt.';
+    }
+
+    vscore.textContent = 'Punktstand: ' + score + (forced ? '  ·  Schwellenwert durch starkes Kriterium ausgelöst' : '');
+
+    // driver explanation
+    var extra = [];
+    if(funding) extra.push('Effizienzhaus-Ziel: Wärmerückgewinnung treibt die Anlage unabhängig vom Feuchteschutz.');
+    if(tightNoCross) extra.push('Faustregel erfüllt: dicht und keine Querlüftung möglich.');
+    if(drv.length || extra.length){
+      var html = '';
+      if(extra.length){ html += '<b>Ausschlaggebend:</b><ul>'; extra.forEach(function(e){ html += '<li>'+e+'</li>'; }); html += '</ul>'; }
+      if(drv.length){ html += (extra.length?'<div style="margin-top:5px;">':'') + '<b>Weitere Treiber:</b><ul>'; drv.slice(0,4).forEach(function(d){ html += '<li>'+d+'</li>'; }); html += '</ul>' + (extra.length?'</div>':''); }
+      drivers.innerHTML = html;
+      drivers.style.display = 'block';
+    } else {
+      drivers.style.display = 'none';
+      drivers.innerHTML = '';
+    }
+  }
+
+  boxes.forEach(function(b){ b.addEventListener('change', recompute); });
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    recompute();
+  });
+  recompute();
+})();
+</script>
+</body>
+</html>
